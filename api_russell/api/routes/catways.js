@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+
+const service = require("../services/catways");
+router.get('/', service.getAll);
+router.get('/:id', service.getAll);
+router.put('/add', service.add);
+router.patch('/:id', service.update);
+router.delete('/:id', service.delete);
+
+module.exports = router;
