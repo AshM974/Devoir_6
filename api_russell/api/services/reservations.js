@@ -1,6 +1,19 @@
 const Reservations = require('../data/reservations.json')
 
 
+// calback pour lister les différents catways
+
+exports.getAll = async (req, res, next) => {
+    try{
+        let reservations = await Reservations.find({});
+        if(reservations){
+            return res.render('reservations/list', {reservations: reservations});
+        }
+    } catch(error){
+        return res.status(501).json(error);
+    }
+};
+
 //callback pour ajouter une reservation 
 
 exports.add = async(req,res,next) => {
@@ -83,6 +96,3 @@ exports.update = async(req,res,next) => {
 
 
 
-//callback pour retourner la liste des reservations GET
-
-//callback pour recup detail d'un reservation  specifique Get by Id

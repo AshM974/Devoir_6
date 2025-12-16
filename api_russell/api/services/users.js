@@ -40,23 +40,22 @@ exports.authenticate = async(req, res, next) => {
     }
 }
 
+// Callback pour recuperer un utilisateur via son Id
+exports.getById = async (req,res,next) => {
+    const id = req.params.id;
 
-//Callback  pour ajouter  un user par son id
-exports.getById = async (req, res, next) => {
-    const id = req.params.id
+    try{
+        let user  =  await User.findById(id);
 
-    try {
-        let user = await User.findById(id);
-
-        if(user) {
+        if(user){
             return res.status(200).json(user);
         }
-
         return res.status(404).json('user_not_found');
-    } catch(error) {
+    } catch(error){
         return res.status(501).json(error);
     }
-}
+};
+
 
 
 //Callback  pour ajouter  un user
