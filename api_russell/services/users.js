@@ -2,6 +2,16 @@ const User = require('../models/user');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 
+// Callback pour lister l'ensemble des utilisateurs
+exports.getAll = async (req, res, next) => {
+    try{
+        const users = await User.find({}, '-__v -password -createdAt -updatedAt');
+        return res.status(200).json(users);
+    } catch(error){
+        return res.status(500).json({ message: 'Server error', error: error.message || error });
+    }
+};
+
 // Authenticate user
 exports.authenticate = async (req, res, next) => {
     const { email, password } = req.body;
