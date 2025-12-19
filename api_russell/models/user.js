@@ -30,12 +30,13 @@ const User = new Schema({
 
 User.pre('save',function(next) {
     if (!this.isModified('password')) {
-        return next();
+        if (typeof next === 'function') return next();
+        return;
     }
 
     this.password = bcrypt.hashSync(this.password, 10);
 
-    next();
+    if (typeof next === 'function') next();
 });
 
 module.exports = mongoose.model('User', User);

@@ -1,14 +1,11 @@
-const Catways = require('../data/catways.json')
+const Catways = require('../data/catways.json');
 
-// calback pour lister les différents catways
-
+// callback pour lister les différents catways
 exports.getAll = async (req, res, next) => {
-    try{
-        let catways = await Catways.find({});
-        if(catways){
-            return res.render('catways/list', {catways: catways});
-        }
-    } catch(error){
+    try {
+        
+        return res.status(200).json(Catways);
+    } catch (error) {
         return res.status(501).json(error);
     }
 };
