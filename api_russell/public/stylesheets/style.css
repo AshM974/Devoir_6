@@ -1,12 +1,15 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+
+
+nav li{
+  display: flex;
+  justify-content: start;
+
 }
 
-a {
-  color: #00B7FF;
+h1, h2{
+  text-align: center;
 }
 
-h1{
-  color: blueviolet;
+#loginForm{
+  text-align: center;
 }

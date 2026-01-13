@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <title>Documentaion API Russell</title>
+</head>
+<body>
+<header></header>
+    <nav>
+        <ul>
+            <li><a href="public/index.html" target="_blank">Accueil</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <h1>Documentation de l'API Privée Russell</h1>
+    <h2>Introduction</h2>
+    <p>Cette documentation décrit les différentes routes disponibles dans l'API privée de l'application Russell, qui permet de gérer les réservations des catways du port de plaisance de Russell.</p>
+
+    <h2>Routes Disponibles</h2>
+    <h3>Authentification</h3>
+    <ul>
+        <li><strong>POST /users/authenticate</strong> : Authentifie un utilisateur avec son email et mot de passe.</li>
+    </ul>
+
+    <h3>Gestion des Utilisateurs</h3>
+    <ul>
+        <li><strong>GET /users/</strong> : Récupère la liste de tous les utilisateurs. (Protégé)</li>
+        <li><strong>GET /users/:id</strong> : Récupère les détails d'un utilisateur spécifique par son ID. (Protégé)</li>
+        <li><strong>POST /users/add</strong> : Ajoute un nouvel utilisateur.</li>
+        <li><strong>PATCH /users/update/:id</strong> : Met à jour les informations d'un utilisateur existant par son ID. (Protégé)</li>
+        <li><strong>DELETE /users/delete/:id</strong> : Supprime un utilisateur par son ID. (Protégé)</li>
+    </ul>
+
+    <h2>Sécurité</h2>
+    <p>Les routes marquées comme "Protégé" nécessitent une authentification via un token JWT valide pour y accéder.</p>
+</main>
+<footer>
+    
+</footer>
+</body>
+</html>

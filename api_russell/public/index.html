@@ -1,32 +1,78 @@
-<html>
 
+<!DOCTYPE html>
+<html lang="fr">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/stylesheets/style.css">
   <title>Express</title>
-  <link rel="stylesheet" href="/api_russell/public/stylesheets/style.css">
-</head>
+  
+</header>
 
 <body>
-  <h1>Expre</h1>
-  <p>Welcome to Express</p>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="">un</a></li>
+        <li><a href="">deux</a></li>
+        <li><a href="">trois</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+
+  <h1>Tableau de Bord Russell</h1>
+  <h2>Bienvenue sur le tableau de bord Russell :  Veuillez  vous  identifier.</h2>
 
 
-  <form id="login" action="/users/authenticate" method="post">
+  <form id="loginForm" >
 
     <div class="libelé">
     <p>Nom d'utilisateur</p>
-    <input type="text" name="name" required>
+    <input type="text" name="name" id="username" required>
     </div>
     <div class="libelé">
     <p>Adresse email</p>
-    <input type="email" name="email" required>
+    <input type="email" name="email" id="email" required>
 
     </div>
     <div class="libelé">
     <p>Mot de passe</p>
-    <input type="password" name="password" required>
+    <input type="password" name="password" id="password" required>
     </div>
     
-    <button type="submit" > Se connecter </button>
+    <button type="submit" > Connexion </button>
   </form>
+
+  <h2>Présentation de l'application:</h2>
+  <p>Russell est une application permettant à l'utilisateur de gérer la réservations des différents catwaysdu  port de plaisance de Russell. Pour ce faire, l'utilisateur aura une API privée  lui permettant de gérer les réservations et les appontements. </p>
+  <h3>API Privée </h3>
+  <p><a href="/documentation.html" target="_blank">Documentation API privé</a></p>
+
+  </main>
+  <footer>
+
+  </footer>
 </body>
+<script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const response = await fetch("/users/authenticate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  });
+
+  if (response.ok) {
+    window.location.assign("/dashboard.html");
+  } else {
+    const err = await response.json().catch(() => ({}));
+    alert(err.message || "Identifiants incorrects");
+  }
+});
+</script>
 </html>
