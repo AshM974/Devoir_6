@@ -1,4 +1,5 @@
 var express = require('express');
+var path = require('path');
 var router = express.Router();
 
 const usersRoute = require('../routes/users');
@@ -13,6 +14,17 @@ router.get('/', async(req, res) => {
   });
 });
 
+router.get('/documentation.html', (req, res) => {
+  return res.sendFile(path.join(__dirname, '..', 'public', 'documentation.html'));
+});
+
+
+router.get('/dashboard.html', (req, res) => {
+  return res.sendFile(path.join(__dirname, '..', 'public', 'dashboard.html'));
+});
+
+
 router.use('/users', usersRoute);
+
 
 module.exports = router;
