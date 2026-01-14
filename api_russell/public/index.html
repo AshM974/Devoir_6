@@ -4,55 +4,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="/stylesheets/style.css">
+  <link rel="stylesheet" href="/stylesheets/index.css">
   <title>Express</title>
   
 </header>
 
 <body>
-  <header>
-    <nav>
-      <ul>
-        <li><a href="">un</a></li>
-        <li><a href="">deux</a></li>
-        <li><a href="">trois</a></li>
-      </ul>
-    </nav>
-  </header>
-  <main>
+  <div class="cadre">
+    <header>
+      <div class="container_nav">
+        <nav>
+          <ul>
+            <li><a href="/index.html">Acceuil</a></li>
+            <li><a href="/dashboard.html">Tableu de Bord</a></li>
+            <li><a href="/documentation.html">Api Privée</a></li>
+          </ul>
+        </nav> 
+      </div>
+      
+    </header>
+    <main>
 
-  <h1>Tableau de Bord Russell</h1>
-  <h2>Bienvenue sur le tableau de bord Russell :  Veuillez  vous  identifier.</h2>
+    <h1>Tableau de Bord Russell</h1>
+    <h2>Bienvenue sur le tableau de bord Russell :  Veuillez  vous  identifier.</h2>
 
 
-  <form id="loginForm" >
+    <form id="loginForm" >
 
-    <div class="libelé">
-    <p>Nom d'utilisateur</p>
-    <input type="text" name="name" id="username" required>
+      <div class="libelé">
+      <p>Nom d'utilisateur</p>
+      <input type="text" name="name" id="username" required>
+      </div>
+      <div class="libelé">
+      <p>Adresse email</p>
+      <input type="email" name="email" id="email" required>
+
+      </div>
+      <div class="libelé">
+      <p>Mot de passe</p>
+      <input type="password" name="password" id="password" required>
+      </div>
+      
+      <button type="submit" > Connexion </button>
+    </form>
+    <div class="info_app">
+    <h2>Présentation de l'application:</h2>
+    <p>Russell est une application permettant à l'utilisateur de gérer la réservations des différents catwaysdu  port de plaisance de Russell. Pour ce faire, l'utilisateur aura une API privée  lui permettant de gérer les réservations et les appontements. </p>
     </div>
-    <div class="libelé">
-    <p>Adresse email</p>
-    <input type="email" name="email" id="email" required>
+    </main>
+    <footer>
+      <h3>API Privée </h3>
+      <p><a href="/documentation.html" target="_blank">Documentation API privé</a></p>
 
-    </div>
-    <div class="libelé">
-    <p>Mot de passe</p>
-    <input type="password" name="password" id="password" required>
-    </div>
-    
-    <button type="submit" > Connexion </button>
-  </form>
-
-  <h2>Présentation de l'application:</h2>
-  <p>Russell est une application permettant à l'utilisateur de gérer la réservations des différents catwaysdu  port de plaisance de Russell. Pour ce faire, l'utilisateur aura une API privée  lui permettant de gérer les réservations et les appontements. </p>
-  <h3>API Privée </h3>
-  <p><a href="/documentation.html" target="_blank">Documentation API privé</a></p>
-
-  </main>
-  <footer>
-
-  </footer>
+    </footer>
+   
+  </div>
 </body>
 <script>
 document.getElementById("loginForm").addEventListener("submit", async (e) => {

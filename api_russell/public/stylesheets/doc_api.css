@@ -1,0 +1,121 @@
+
+/* Pallette: 
+#83bfeb background color
+#ab8d32 Titre h1
+#eddba7 h2
+#000000 p
+#1a6faf a et button => hover  :  #ccb264 
+#4d8ab8
+#6ca0c7
+#ece3c9
+#e3d5ab
+*/
+
+
+
+
+*{
+  margin: auto;
+  padding: 0;
+
+}
+
+body{
+  width: 100%;
+}
+
+header{
+  border: 1px solid #4d8ab8;
+  border-radius: 8px;
+  background-color: #ece3c9;
+  width: 15%;
+  margin-top: 10px;
+
+}
+
+.cadre{
+  border: 2px solid #1a6faf;
+  background-color:#83bfeb ;
+  margin: 8% 12%;
+  padding: 3%;
+  width: 75%;
+  border-radius: 10px;
+}
+
+.container_doc{
+    width: 60%;
+    padding: 5px 0;
+}
+
+
+
+nav ul{
+  display: flex;
+  width: 100%;
+  list-style: none;
+
+}
+
+nav ul li{
+  width: 40%;
+  text-align: center;
+}
+
+nav ul li a {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  color: #1a6faf;
+  font-size: 26px;
+  font-weight:bold;
+  padding: 10px 0;  
+
+}
+
+nav ul li a:hover{
+  color: #ccb264;
+}
+
+
+main{
+  margin: 10px 0;
+}
+
+h1{
+  color: #ab8d32;
+  text-align: center;
+}
+h2{
+  color: #9b7612;
+  text-align: center;
+  margin-bottom: 5px;
+  
+}
+
+h3{
+  color:#7e6007;
+  margin-bottom: 5px;
+  text-align: center;
+  font-style: italic;
+
+}
+
+
+footer{
+  text-align: center;
+}
+
+
+footer a{
+  color: black;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+footer a:hover{
+  font-weight: bold;
+  color: #1a6faf ;
+
+}
+
+

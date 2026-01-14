@@ -1,0 +1,158 @@
+
+/* Pallette: 
+#83bfeb background color
+#ab8d32 Titre h1
+#eddba7 h2
+#000000 p
+#1a6faf a et button => hover  :  #ccb264 
+#4d8ab8
+#6ca0c7
+#ece3c9
+#e3d5ab
+*/
+
+
+*{
+  margin: auto;
+  padding: 0;
+
+}
+
+body{
+  width: 100%;
+}
+
+.cadre{
+  border: 2px solid #1a6faf;
+  background-color:#83bfeb ;
+  margin: 8% 12%;
+  padding: 3%;
+  width: 75%;
+  border-radius: 10px;
+}
+
+header{
+  border: 1px solid #4d8ab8;
+  border-radius: 8px;
+  background-color: #ece3c9;
+  width: 50%;
+  margin-top: 10px;
+
+}
+
+.container_nav{
+  width: 100%;
+  padding: 5px 0;
+
+}
+
+nav ul{
+  display: flex;
+  width: 65%;
+  list-style: none;
+
+}
+
+nav ul li{
+  width: 33%;
+  text-align: center;
+}
+
+nav ul li a {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  color: #1a6faf;
+  font-size: 18px;
+  font-weight:bold;
+  padding: 10px 0;  
+
+}
+
+nav ul li a:hover{
+  color: #ccb264;
+}
+
+main{
+  margin: 10px 0;
+}
+
+h1{
+  color: #ab8d32;
+  text-align: center;
+}
+h2{
+  color: #e3d5ab;
+  text-align: center;
+  margin-bottom: 5px;
+  
+}
+
+h3{
+  color:#e3d5ab;
+  margin-bottom: 5px;
+
+}
+
+#loginForm{
+  width: 30%;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  
+}
+
+#loginForm button{
+  border: 2px solid #1a6faf;
+  background-color: #4d8ab8; 
+  padding: 5px;
+  border-radius: 2px;
+
+}
+
+#loginForm button:hover{
+  border: 2px solid #1a6faf;
+  background-color: #e3d5ab;
+
+}
+.libelé {
+  display: flex;
+  align-items:center;
+  margin: 15px;
+}
+
+.libelé p{
+  width: 35%;
+  margin: 0;
+  font-weight: bold;
+  font-size: 16px;
+  
+}
+
+.libelé input {
+  width: 45%;
+}
+
+
+.info_app{
+  width: 40%;
+}
+
+footer{
+  text-align: center;
+}
+
+
+footer a{
+  color: black;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+footer a:hover{
+  font-weight: bold;
+  color: #1a6faf ;
+
+}
+
+
