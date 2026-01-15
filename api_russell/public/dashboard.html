@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/stylesheets/style.css">
     <title>Tableau de Bord Russell</title>
 </head>
 <body>
@@ -12,15 +11,162 @@
             <ul>
                 <li><a href="index.html" target="_blank">Accueil</a></li>
                 <li><a href="documentation.html" target="_blank">Documentation API</a></li>
+                <li><button id="btnLogout" type="button">Déconnexion</button></li>
             </ul>
         </nav>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Bienvenue <strong id="currentUser">User</strong></p>
+        </div>
     </header>
+
     <main>
+<section aria-label="Actions">
+     <section>
+      <h2>Actions</h2>
+      <button id="btnOpenAddCatway" type="button">Ajouter un catway</button>
+      <button id="btnOpenEditCatway" type="button">Modifier un catway</button>
+      <button id="btnOpenDeleteCatway" type="button">Supprimer un catway</button>
+
+      <br><br>
+
+      <button id="btnOpenAddReservation" type="button">Ajouter une réservation</button>
+      <button id="btnOpenEditReservation" type="button">Modifier une réservation</button>
+      <button id="btnOpenDeleteReservation" type="button">Supprimer une réservation</button>
+    </section>
+
+
+    <hr>
+
+    <!-- LISTE BASE DE DONNÉES -->
+    <section aria-label="Liste des données">
+      <h2>Toute la base de données</h2>
+
+      <!-- Liste (tu rempliras en JS) -->
+        <h3>Utilisateurs</h3>   
+      <table border="1" cellpadding="8">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Email</th>
+            <th>Créé le</th>
+          </tr>
+        </thead>
+        <tbody id="dbList">
+          <!-- 
+           Base de Donnée
+           -->
+         
+        </tbody>
+      </table>
+
+      <h3>Catways</h3>
+            <table border="1" cellpadding="8">
+            <thead>
+                <tr><th>Nombre</th><th>Type</th><th>Etat</th></tr>
+            </thead>
+            <tbody id="catwaysList"></tbody>
+            </table>
+
+            <h3>Réservations</h3>
+            <table border="1" cellpadding="8">
+            <thead>
+                <tr><th>Nombre</th><th>Client</th><th>Date de Début</th><th>Date de Fin</th></tr>
+            </thead>
+            <tbody id="reservationsList"></tbody>
+            </table>
+
+    </section>
+
+    <hr>
+
+
+
+<!-- POPUP : AJOUT CATWAY -->
+  <dialog id="modalAddCatway">
+    <h3>Ajouter un catway</h3>
+
+    <form method="dialog">
+      <label>Numéro</label><br>
+      <input id="addCatwayNumber" type="number"><br><br>
+
+      <label>Type</label><br>
+      <input id="addCatwayType" type="text" placeholder="short / long"><br><br>
+
+      <label>État</label><br>
+      <input id="addCatwayState" type="text"><br><br>
+
+      <button id="btnSubmitAddCatway" type="button">Valider</button>
+      <button type="submit">Fermer</button>
+    </form>
+  </dialog>
+
+  <!-- POPUP : AJOUT RESERVATION -->
+  <dialog id="modalAddReservation">
+    <h3>Ajouter une réservation</h3>
+
+    <form method="dialog">
+      <label>Numéro de catway</label><br>
+      <input id="addResCatwayNumber" type="number"><br><br>
+
+      <label>Client</label><br>
+      <input id="addResClient" type="text"><br><br>
+
+      <label>Date</label><br>
+      <input id="addResDate" type="date"><br><br>
+
+      <button id="btnSubmitAddReservation" type="button">Valider</button>
+      <button type="submit">Fermer</button>
+    </form>
+  </dialog>
+
+  <!-- POPUP : MODIF -->
+  <dialog id="modalEdit">
+    <h3>Modifier</h3>
+
+    <form method="dialog">
+      <label>ID / Numéro</label><br>
+      <input id="editId" type="text"><br><br>
+
+      <label>Données à modifier (JSON)</label><br>
+      <textarea id="editJson"></textarea><br><br>
+
+      <button id="btnSubmitEdit" type="button">Valider</button>
+      <button type="submit">Fermer</button>
+    </form>
+  </dialog>
+
+  <!-- POPUP : DELETE -->
+  <dialog id="modalDelete">
+    <h3>Supprimer</h3>
+
+    <form method="dialog">
+      <label>ID / Numéro</label><br>
+      <input id="deleteId" type="text"><br><br>
+
+      <button id="btnSubmitDelete" type="button">Confirmer</button>
+      <button type="submit">Annuler</button>
+    </form>
+  </dialog>
+
+
+
+    <!-- CONSOLE / RÉSULTATS -->
+    <section aria-label="Résultats API">
+      <h2>Résultats / Logs</h2>
+      <pre id="output">Les réponses API apparaîtront ici…</pre>
+    </section>
 
     </main>
     <footer>
 
     </footer>
 </body>
+<script src="./javascripts/catways.js"></script>
+<script src="./javascripts/reservation.js"></script>
+<script src="./javascripts/popup.js"></script>  
+<script src="./javascripts/dashboard.js"></script>
 
 </html>
