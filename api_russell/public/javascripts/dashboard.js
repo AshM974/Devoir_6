@@ -3,7 +3,7 @@ const token = localStorage.getItem(`token`);
 
 //Verrouillage acces dashboard si pas connecté
 if (!token) {
-  window.location.href = "/dashboard.html";
+  window.location.href = "/";
 }
 
 //helper fetch avec token

@@ -60,25 +60,5 @@
    
   </div>
 </body>
-<script>
-document.getElementById("loginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  const response = await fetch("/users/authenticate", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password })
-  });
-
-  if (response.ok) {
-    window.location.assign("/dashboard.html");
-  } else {
-    const err = await response.json().catch(() => ({}));
-    alert(err.message || "Identifiants incorrects");
-  }
-});
-</script>
+<script src="/javascripts/login.js"></script>
 </html>
