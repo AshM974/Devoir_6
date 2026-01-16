@@ -11,7 +11,7 @@ exports.getAll = async (req, res) => {
   }
 };
 
-// GET /catways/:id  (par _id Mongo)
+// GET /catways/:id  
 exports.getById = async (req, res) => {
   try {
     const catway = await Catway.findOne({

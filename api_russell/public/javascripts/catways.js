@@ -63,6 +63,29 @@ async function addCatway() {
     }
 }
 
+// Modifier CATWAY (modalEditCatway)
+document.getElementById("btnSubmitEditCatway")?.addEventListener("click", async () => {
+  const number = document.getElementById("editCatwayNumber").value.trim();
+  const state = document.getElementById("editCatwayState").value.trim();
+  if (!number || !state) return log("Numéro et état requis.");
+
+  try {
+    const res = await fetch(`/catways/${encodeURIComponent(number)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ catwayState: state })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
+
+    log(`Catway ${number} modifié.`);
+    document.getElementById("modalEditCatway").close();
+    await loadCatways();
+  } catch (e) {
+    log(`Erreur modification : ${e.message}`);
+  }
+});
+
 
 function initCatways() {
   loadCatways();
@@ -70,7 +93,16 @@ function initCatways() {
 }
 
 
-
-document.addEventListener("DOMContentLoaded", () => {
-    loadCatways();
+// Quand j'ouvre "Modifier un catway"
+document.getElementById("btnOpenEditCatway")?.addEventListener("click", () => {
+  currentEditTarget = "catway";
+  log("Mode édition : catway. Mets le numéro dans 'ID / Numéro' et le JSON dans la zone.");
 });
+
+// Quand j'ouvre "Supprimer un catway"
+document.getElementById("btnOpenDeleteCatway")?.addEventListener("click", () => {
+  currentDeleteTarget = "catway";
+  log("Mode suppression : catway. Mets le numéro du catway à supprimer.");
+});
+
+

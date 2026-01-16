@@ -2,6 +2,7 @@ const User = require('../models/user');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 
+
 // Callback pour lister l'ensemble des utilisateurs
 exports.getAll = async (req, res, next) => {
     try{
@@ -25,8 +26,17 @@ exports.authenticate = async (req, res, next) => {
         delete user._doc.password;
         const expireIn = 60 * 60 * 24; // 24h
         const token = jwt.sign({ user: user }, process.env.SECRET_KEY || 'changeme', { expiresIn: expireIn });
-        res.header('Authorization', 'Bearer ' + token);
-        return res.status(200).json('authenticate_succeed');
+        return res.status(200).json({ 
+            message: 'authentication_successful',
+            token: token,
+            user: {
+                id: user._id,
+                name: user.name,
+                firstname: user.firstname,
+                email: user.email
+            }
+        });
+
     } catch (error) {
         return res.status(500).json({ message: 'Server error', error: error.message || error });
     }

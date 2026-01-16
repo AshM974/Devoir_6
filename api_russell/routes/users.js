@@ -30,6 +30,9 @@ router.post('/', async (req, res) => {
     }
 });
 
+
+
+
 router.post('/authenticate', service.authenticate);
 router.post('/add', service.add);
 router.patch('/update/:id', private.checkJWT, service.update);

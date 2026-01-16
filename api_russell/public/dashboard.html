@@ -104,39 +104,73 @@
   </dialog>
 
   <!-- POPUP : AJOUT RESERVATION -->
-  <dialog id="modalAddReservation">
-    <h3>Ajouter une réservation</h3>
+ <dialog id="modalAddReservation">
+  <h3>Ajouter une réservation</h3>
 
-    <form method="dialog">
-      <label>Numéro de catway</label><br>
-      <input id="addResCatwayNumber" type="number"><br><br>
+  <label>Numéro catway</label><br />
+  <input id="addResCatwayNumber" type="number"><br><br>
 
-      <label>Client</label><br>
-      <input id="addResClient" type="text"><br><br>
+  <label>Client</label><br />
+  <input id="addResClient" type="text"><br><br>
 
-      <label>Date</label><br>
-      <input id="addResDate" type="date"><br><br>
+  <label>Bateau</label><br />
+  <input id="addResBoatName" type="text"><br><br>
 
-      <button id="btnSubmitAddReservation" type="button">Valider</button>
-      <button type="submit">Fermer</button>
-    </form>
+  <label>Date début</label><br />
+  <input id="addResStartDate" type="date"><br><br>
+
+  <label>Date fin</label><br />
+  <input id="addResEndDate" type="date"><br><br>
+
+  <button id="btnSubmitAddReservation" type="button">Valider</button>
+  <button type="button" onclick="document.getElementById('modalAddReservation').close()">Fermer</button>
+</dialog>
+
+
+  <!-- POPUP : MODIF CATWAY -->
+
+  <dialog id="modalEditCatway">
+    <h3>Modifier un catway</h3>
+
+    <label>Numéro du catway</label><br />
+    <input id="editCatwayNumber" type="number"><br /><br />
+
+    <label>Nouvel état</label><br />
+    <input id="editCatwayState" type="text"><br /><br />
+
+    <button id="btnSubmitEditCatway" type="button">Valider</button>
+    <button type="button" onclick="document.getElementById('modalEditCatway').close()">Fermer</button>
   </dialog>
 
-  <!-- POPUP : MODIF -->
-  <dialog id="modalEdit">
-    <h3>Modifier</h3>
 
-    <form method="dialog">
-      <label>ID / Numéro</label><br>
-      <input id="editId" type="text"><br><br>
+  <!-- POPUP : MODIFIER RESERVATION -->
+  <dialog id="modalEditReservation">
+    <h3>Modifier une réservation</h3>
 
-      <label>Données à modifier (JSON)</label><br>
-      <textarea id="editJson"></textarea><br><br>
+    <label>ID réservation </label><br />
+    <input id="editReservationId" type="text"><br /><br />
 
-      <button id="btnSubmitEdit" type="button">Valider</button>
-      <button type="submit">Fermer</button>
-    </form>
+    <label>Numéro du catway (optionnel)</label><br />
+    <input id="editResCatwayNumber" type="number"><br /><br />
+
+    <label>Nom client (optionnel)</label><br />
+    <input id="editResClientName" type="text"><br /><br />
+
+    <label>Nom bateau (optionnel)</label><br />
+    <input id="editResBoatName" type="text"><br /><br />
+
+    <label>Date début (optionnel)</label><br />
+    <input id="editResStartDate" type="date"><br /><br />
+
+    <label>Date fin (optionnel)</label><br />
+    <input id="editResEndDate" type="date"><br /><br />
+
+    <button id="btnSubmitEditReservation" type="button">Valider</button>
+    <button type="button" onclick="document.getElementById('modalEditReservation').close()">Fermer</button>
   </dialog>
+
+
+
 
   <!-- POPUP : DELETE -->
   <dialog id="modalDelete">

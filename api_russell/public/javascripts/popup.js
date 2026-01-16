@@ -1,6 +1,7 @@
 const modalAddCatway = document.getElementById("modalAddCatway");
 const modalAddReservation = document.getElementById("modalAddReservation");
-const modalEdit = document.getElementById("modalEdit");
+const modalEditCatway = document.getElementById("modalEditCatway");
+const modalEditReservation = document.getElementById("modalEditReservation");
 const modalDelete = document.getElementById("modalDelete");
 
 
@@ -23,11 +24,11 @@ btnOpenAddReservation.addEventListener("click", () => {
 });
 
 btnOpenEditCatway.addEventListener("click", () => {
-  modalEdit.showModal();
+  modalEditCatway.showModal();
 });
 
 btnOpenEditReservation.addEventListener("click", () => {
-  modalEdit.showModal();
+  modalEditReservation.showModal();
 });
 
 btnOpenDeleteCatway.addEventListener("click", () => {

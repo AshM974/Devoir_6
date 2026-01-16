@@ -24,11 +24,64 @@ async function loadUsers() {
 }
 
 
-
 function log(msg) {
   const out = document.getElementById("output");
   out.textContent = msg;
 }
+
+let currentEditTarget = null;  
+let currentDeleteTarget = null;
+
+
+
+
+
+
+      // CONFIRMER DELETE (modalDelete)
+document.getElementById("btnSubmitDelete")?.addEventListener("click", async () => {
+  const id = document.getElementById("deleteId").value.trim();
+  if (!id) return log("ID requis.");
+
+  try {
+    if (currentDeleteTarget === "catway") {
+      const res = await fetch(`/catways/${encodeURIComponent(id)}`, { method: "DELETE" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
+
+      log(`Catway ${id} supprimé.`);
+      document.getElementById("modalDelete").close();
+      await loadCatways();
+      return;
+    }
+
+    if (currentDeleteTarget === "reservation") {
+      const res = await fetch(`/reservations/${encodeURIComponent(id)}`, { method: "DELETE" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
+
+      log(`Réservation ${id} supprimée.`);
+      document.getElementById("modalDelete").close();
+      await loadReservations();
+      return;
+    }
+
+    log("Aucune cible sélectionnée (catway ou réservation).");
+  } catch (e) {
+    log(`Erreur suppression : ${e.message}`);
+  }
+});
+
+
+
+
+
+
+// helpers
+function safeJsonParse(str) {
+  try { return JSON.parse(str); } catch { return null; }
+}
+
+
 
 document.addEventListener("DOMContentLoaded", () => {
   loadUsers();

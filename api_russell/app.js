@@ -13,6 +13,7 @@ const usersRouter = require('./routes/users');
 const catwaysRouter = require('./routes/catways');
 const reservationsRouter = require('./routes/reservations');
 
+
 mongodb.initClientDbConnection();
 
 const app = express();
@@ -77,11 +78,6 @@ app.post('/users/login', (req, res) => {
   // logique d'authentification ici
   res.send('Login réussi');
 });
-
-
-
-
-
 
  app.use(function(req,res, next){
      res.status(404).json({name:'API', version: '1.0', status: 404, message: 'Not Found'});
