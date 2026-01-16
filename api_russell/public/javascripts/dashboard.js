@@ -1,11 +1,28 @@
 const APP_NAME="api_russell"
+const token = localStorage.getItem(`token`);
 
+//Verrouillage acces dashboard si pas connecté
+if (!token) {
+  window.location.href = "/dashboard.html";
+}
+
+//helper fetch avec token
+async function apiFetch(url,option ={}) {
+  const token = localStorage.getItem(`token`);
+  const headers = {...(options.headers || {}),
+    'Authorization': `Bearer ${token}`,
+  };
+
+  return fetch(url, {...option,headers});
+}
+
+// LOAD USERS
 async function loadUsers() {
   const tbody = document.getElementById("dbList");
   tbody.innerHTML = "<tr><td colspan='5'>Chargement...</td></tr>";
 
   try {
-    const res = await fetch("/users"); 
+    const res = await apiFetch("/users"); 
     const users = await res.json();
 
     tbody.innerHTML = users.map(u => `
@@ -33,10 +50,6 @@ let currentEditTarget = null;
 let currentDeleteTarget = null;
 
 
-
-
-
-
       // CONFIRMER DELETE (modalDelete)
 document.getElementById("btnSubmitDelete")?.addEventListener("click", async () => {
   const id = document.getElementById("deleteId").value.trim();
@@ -44,7 +57,7 @@ document.getElementById("btnSubmitDelete")?.addEventListener("click", async () =
 
   try {
     if (currentDeleteTarget === "catway") {
-      const res = await fetch(`/catways/${encodeURIComponent(id)}`, { method: "DELETE" });
+      const res = await apiFetch(`/catways/${encodeURIComponent(id)}`, { method: "DELETE" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
 
@@ -55,7 +68,7 @@ document.getElementById("btnSubmitDelete")?.addEventListener("click", async () =
     }
 
     if (currentDeleteTarget === "reservation") {
-      const res = await fetch(`/reservations/${encodeURIComponent(id)}`, { method: "DELETE" });
+      const res = await apiFetch(`/reservations/${encodeURIComponent(id)}`, { method: "DELETE" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
 
