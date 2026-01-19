@@ -1,15 +1,25 @@
-
-/* Pallette: 
-#83bfeb background color
-#ab8d32 Titre h1
-#eddba7 h2
-#000000 p
-#1a6faf a et button => hover  :  #ccb264 
-#4d8ab8
-#6ca0c7
-#ece3c9
-#e3d5ab
+/* Palette 
+| Élément                           | Couleur / Dégradé                            |
+| --------------------------------- | -------------------------------------------- |
+| **Arrière du cadre (fond page)**  | `radial-gradient(#5C83BA, #C4D2EC, #F2F1ED)` |
+| **Barre de navigation (fond)**    | `#CFE6EA` (Teal pastel clair)                |
+| **Navigation – bordure basse**    | `#1F7A8C` (Teal)                             |
+| **Navigation – liens**            | `#022B3A` (Jet Black)                        |
+| **Navigation – texte secondaire** | `#355F6B`                                    |
+| **Bouton navigation (logout)**    | `#1F7A8C` (Teal)                             |
+| **Bouton nav – hover**            | `#2796AA`                                    |
+| **Texte bouton nav**              | `#E8F1F2` (Blanc cassé)                      |
+| **Cadre principal**               | `#022B3A` (Jet Black)                        |
+| **Bordure du cadre**              | `#1F7A8C` (Teal)                             |
+| **Titre principal (h1)**          | `#E0C36A` (Or doux)                          |
+| **Sous-titres (h2, h3)**          | `#F0E6B2` (Sable clair)                      |
+| **Texte principal**               | `#E8F1F2` (Blanc cassé)                      |
+| **Texte secondaire**              | `#BFD9DE` (Bleu gris clair)                  |
+| **Boutons**                       | `#1F7A8C` (Teal)                             |
+| **Boutons – hover**               | `#2796AA`                                    |
+| **Texte boutons**                 | `#022B3A`                                    |
 */
+
 
 
 *{
@@ -20,78 +30,45 @@
 
 body{
   width: 100%;
+  background: radial-gradient(#022B3A,#E8F1F2,#1F7A8C);
+  font-family: 'Inter', sans-serif;
 }
 
 .cadre{
-  border: 2px solid #1a6faf;
-  background-color:#83bfeb ;
-  margin: 8% 12%;
-  padding: 3%;
-  width: 75%;
-  border-radius: 10px;
+    border: 15px solid #1F7A8C;
+    background-color: #022B3A;
+    margin: 8% 11%;
+    padding: 3%;
+    width: 70%;
+    border-radius: 10px;
 }
 
-header{
-  border: 1px solid #4d8ab8;
-  border-radius: 8px;
-  background-color: #ece3c9;
-  width: 50%;
-  margin-top: 10px;
-
-}
-
-.container_nav{
-  width: 100%;
-  padding: 5px 0;
-
-}
-
-nav ul{
-  display: flex;
-  width: 65%;
-  list-style: none;
-
-}
-
-nav ul li{
-  width: 33%;
-  text-align: center;
-}
-
-nav ul li a {
-  display: block;
-  width: 100%;
-  text-decoration: none;
-  color: #1a6faf;
-  font-size: 18px;
-  font-weight:bold;
-  padding: 10px 0;  
-
-}
-
-nav ul li a:hover{
-  color: #ccb264;
-}
 
 main{
   margin: 10px 0;
 }
 
 h1{
-  color: #ab8d32;
+  color: #E0C36A;
   text-align: center;
+  font-family: 'Playfair Display', serif;
 }
 h2{
-  color: #e3d5ab;
+  color: #F0E6B2;
   text-align: center;
   margin-bottom: 5px;
-  
+  font-family: 'Playfair Display', serif;
 }
 
 h3{
-  color:#e3d5ab;
+  color:#F0E6B2;
   margin-bottom: 5px;
+  font-family: 'Playfair Display', serif;
 
+}
+
+p{
+  color: #BFD9DE;
 }
 
 #loginForm{
@@ -103,16 +80,15 @@ h3{
 }
 
 #loginForm button{
-  border: 2px solid #1a6faf;
-  background-color: #4d8ab8; 
+  background-color: #1F7A8C; 
+  color: #022B3A;
   padding: 5px;
   border-radius: 2px;
 
 }
 
 #loginForm button:hover{
-  border: 2px solid #1a6faf;
-  background-color: #e3d5ab;
+  background-color: #2796AA;
 
 }
 .libelé {
@@ -144,14 +120,14 @@ footer{
 
 
 footer a{
-  color: black;
+  color: #BFD9DE;
   text-decoration: none;
   font-size: 15px;
 }
 
 footer a:hover{
   font-weight: bold;
-  color: #1a6faf ;
+  color: #2796AA ;
 
 }
 

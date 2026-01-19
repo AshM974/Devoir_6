@@ -3,7 +3,7 @@ async function loadCatways() {
   tbody.innerHTML = "<tr><td colspan='3'>Chargement...</td></tr>";
 
   try {
-    const res = await fetch("/catways");
+    const res = await apiFetch("/catways");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const catways = await res.json();
 

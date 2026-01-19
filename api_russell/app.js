@@ -12,6 +12,8 @@ const indexRouter = require('./routes/index');
 const usersRouter = require('./routes/users');
 const catwaysRouter = require('./routes/catways');
 const reservationsRouter = require('./routes/reservations');
+const { ok } = require('assert');
+const { checkJWT } = require('./midllewares/private');
 
 
 mongodb.initClientDbConnection();
@@ -66,22 +68,26 @@ app.post('/users/authenticate', async (req, res) => {
 
 });
 
+app.post('/users/logout', (req,res) => {
+    return res.status(200).json({ok: true, message: 'déconnexion réussie'});
+});
 
-app.use('/users', usersRouter);
-app.use('/catways', catwaysRouter);
+app.use('/users', checkJWT, usersRouter);
+app.use('/catways', checkJWT, catwaysRouter);
 app.use('/reservations', require('./routes/reservations'));
 app.use('/', indexRouter);
 
 
 
 app.post('/users/login', (req, res) => {
-  // logique d'authentification ici
+
   res.send('Login réussi');
 });
 
  app.use(function(req,res, next){
      res.status(404).json({name:'API', version: '1.0', status: 404, message: 'Not Found'});
  });
+
 
 
 

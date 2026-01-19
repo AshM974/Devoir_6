@@ -3,33 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/stylesheets/dashboard.css">
     <title>Tableau de Bord Russell</title>
 </head>
 <body>
+  
     <header>
         <nav>
             <ul>
-                <li><a href="index.html" target="_blank">Accueil</a></li>
-                <li><a href="documentation.html" target="_blank">Documentation API</a></li>
-                <li><button id="btnLogout" type="button">Déconnexion</button></li>
+              <li><a href="documentation.html" target="_blank">Documentation API</a></li>
+              <li><p>Bienvenue <strong id="currentUser">User</strong></p></li>
+              <li><button id="btnLogout" type="button">Se déconnecter</button>
+</li>
             </ul>
         </nav>
-        <div>
-            <h1>Dashboard</h1>
-            <p>Bienvenue <strong id="currentUser">User</strong></p>
-        </div>
-    </header>
 
+    </header>
+    <div class="cadre">
     <main>
-<section aria-label="Actions">
-     <section>
-      <h2>Actions</h2>
+    <h1>Dashboard</h1>
+    <section class="action">
+      
       <button id="btnOpenAddCatway" type="button">Ajouter un catway</button>
       <button id="btnOpenEditCatway" type="button">Modifier un catway</button>
       <button id="btnOpenDeleteCatway" type="button">Supprimer un catway</button>
 
-      <br><br>
+  
 
       <button id="btnOpenAddReservation" type="button">Ajouter une réservation</button>
       <button id="btnOpenEditReservation" type="button">Modifier une réservation</button>
@@ -37,33 +37,46 @@
     </section>
 
 
-    <hr>
+ 
 
     <!-- LISTE BASE DE DONNÉES -->
-    <section aria-label="Liste des données">
-      <h2>Toute la base de données</h2>
+     
+<section class="baseDonnée">
+  <section class="tableBaseDonnée">
+
+    <div class="donnée_catways">
+      <h2>Catways</h2>
+      <table border="1" cellpadding="8">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Type</th>
+            <th>Etat</th>
+          </tr>
+        </thead>
+        <tbody id="catwaysList"></tbody>
+      </table>
+    </div>
+
+    <div class="donnée_res">
+      <h2>Réservations</h2>
+      <table border="1" cellpadding="8">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Client</th>
+            <th>Date de Début</th>
+            <th>Date de Fin</th>
+          </tr>
+        </thead>
+        <tbody id="reservationsList"></tbody>
+      </table>
+    </div>
+
+  </section>
+</section>
 
 
-
-      <h3>Catways</h3>
-            <table border="1" cellpadding="8">
-            <thead>
-                <tr><th>Nombre</th><th>Type</th><th>Etat</th></tr>
-            </thead>
-            <tbody id="catwaysList"></tbody>
-            </table>
-
-            <h3>Réservations</h3>
-            <table border="1" cellpadding="8">
-            <thead>
-                <tr><th>Nombre</th><th>Client</th><th>Date de Début</th><th>Date de Fin</th></tr>
-            </thead>
-            <tbody id="reservationsList"></tbody>
-            </table>
-
-    </section>
-
-    <hr>
 
 
 
@@ -170,18 +183,19 @@
 
 
 
-    <!-- CONSOLE / RÉSULTATS -->
+    <!-- CONSOLE / RÉSULTATS 
     <section aria-label="Résultats API">
       <h2>Résultats / Logs</h2>
       <pre id="output">Les réponses API apparaîtront ici…</pre>
-    </section>
+    </section>-->
 
     </main>
     <footer>
 
     </footer>
+    </div>
+
 </body>
-<script src="./javascripts/dashboard.js"></script>
 <script src="./javascripts/catways.js"></script>
 <script src="./javascripts/reservation.js"></script>
 <script src="./javascripts/popup.js"></script>  

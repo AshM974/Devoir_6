@@ -1,5 +1,6 @@
 const APP_NAME="api_russell"
 const token = localStorage.getItem(`token`);
+sessionStorage.setItem(`token`, token);
 
 //Verrouillage acces dashboard si pas connecté
 if (!token) {
@@ -9,12 +10,13 @@ if (!token) {
 //helper fetch avec token
 async function apiFetch(url,option ={}) {
   const token = localStorage.getItem(`token`);
-  const headers = {...(options.headers || {}),
+  const headers = {...(option.headers || {}),
     'Authorization': `Bearer ${token}`,
   };
 
   return fetch(url, {...option,headers});
 }
+
 
 // LOAD USERS
 async function loadUsers() {
@@ -84,8 +86,20 @@ document.getElementById("btnSubmitDelete")?.addEventListener("click", async () =
   }
 });
 
+const btnLogout = document.getElementById("btnLogout");
 
+btnLogout.addEventListener("click", async () => {
+  try{
+    await fetch('/users/logout', {method: 'POST'});
+  } catch (error) {
+    console.log('Erreur lors de la déconnexion:', error);
+  }
 
+  localStorage.removeItem('token');
+  sessionStorage.removeItem('token');
+
+  window.location.href = '/';
+});
 
 
 
