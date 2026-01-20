@@ -9,7 +9,7 @@ const Reservations = new Schema({
         require : true,
         unique:[true, 'Le numéro de la réservations doit être unique']
     },
-    clinetName: {
+    clientName: {
         type: String,
         require: true,
     },

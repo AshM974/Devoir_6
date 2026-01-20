@@ -80,16 +80,18 @@ nav ul{
 nav ul li{
   width: 33%;
   text-align: center;
+  
 }
 
 nav ul li a {
   display: block;
   width: 100%;
   text-decoration: none;
-  color: #022B3A;
-  font-size: 18px;
+  color: #355F6B;
+  font-size: 21px;
   font-weight:600;
-  padding: 10px 0;  
+  padding: 10px 0;
+  
 
 }
 
@@ -99,6 +101,9 @@ nav ul li a:hover{
 
 nav ul li p{
   color:#355F6B;
+  font-size: 25px;
+  font-weight: 600;
+
 }
 
 main{
@@ -114,7 +119,7 @@ h2{
   color: #dbc47e;
   text-align: center;
   margin-bottom: 5px;
-   font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', serif;
   
 }
 
@@ -137,6 +142,7 @@ td{
 .action{
     display: flex;
     margin: 10px;
+    padding-bottom: 10px;
 }
 
 .action button{
@@ -163,6 +169,11 @@ td{
     display: flex;
     gap: 40px;
     align-items: flex-start;
+    border-top: 2px solid #1F7A8C;
+}
+
+.donnée_catways{
+    border-right: 2px solid #1F7A8C;
 }
 
 .donnée_catways, .donnée_res{

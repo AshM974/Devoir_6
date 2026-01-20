@@ -1,9 +1,9 @@
-
 async function loadReservations() {
   const tbody = document.getElementById("reservationsList");
   if (!tbody) return;
 
-  tbody.innerHTML = "<tr><td colspan='4'>Chargement...</td></tr>";
+  // Ton tableau a 5 colonnes (Numéro, Client, Bateau, Début, Fin)
+  tbody.innerHTML = "<tr><td colspan='5'>Chargement...</td></tr>";
 
   try {
     const res = await apiFetch("/reservations");
@@ -12,24 +12,33 @@ async function loadReservations() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     if (!reservations.length) {
-      tbody.innerHTML = "<tr><td colspan='4'>Aucune réservation</td></tr>";
+      tbody.innerHTML = "<tr><td colspan='5'>Aucune réservation</td></tr>";
       return;
     }
 
     tbody.innerHTML = reservations
-      .map(
-        (r) => `
-        <tr>
-          <td>${r.catwayNumber || ""}</td>
-          <td>${r.clientName || ""}</td>
-          <td>${r.startDate ? new Date(r.startDate).toLocaleString("fr-FR") : ""}</td>
-          <td>${r.endDate ? new Date(r.endDate).toLocaleString("fr-FR") : ""}</td>
-        </tr>
-      `
-      )
+      .map((r) => {
+        const client =
+          r.clientName ??
+          r.client ??
+          r.nomClient ??
+          r.customerName ??
+          r.customer ??
+          "";
+
+        return `
+          <tr>
+            <td>${r.catwayNumber ?? ""}</td>
+            <td>${client}</td>
+            <td>${r.boatName ?? ""}</td>
+            <td>${r.startDate ? new Date(r.startDate).toLocaleString("fr-FR") : ""}</td>
+            <td>${r.endDate ? new Date(r.endDate).toLocaleString("fr-FR") : ""}</td>
+          </tr>
+        `;
+      })
       .join("");
   } catch (e) {
-    tbody.innerHTML = `<tr><td colspan='4'>Erreur: ${e.message}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan='5'>Erreur: ${e.message}</td></tr>`;
     log(`Erreur loadReservations : ${e.message}`);
   }
 }
@@ -37,8 +46,8 @@ async function loadReservations() {
 // AJOUT RESERVATION
 async function addReservation() {
   const catwayNumber = document.getElementById("addResCatwayNumber").value;
-  const boatName = document.getElementById("addResBoatName").value;
   const clientName = document.getElementById("addResClient").value;
+  const boatName = document.getElementById("addResBoatName").value;
   const startDate = document.getElementById("addResStartDate").value;
   const endDate = document.getElementById("addResEndDate").value;
 
@@ -53,7 +62,10 @@ async function addReservation() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         catwayNumber: Number(catwayNumber),
+        // on envoie plusieurs clés pour compat backend
         clientName,
+        client: clientName,
+        nomClient: clientName,
         boatName,
         startDate,
         endDate
@@ -64,10 +76,9 @@ async function addReservation() {
     if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
 
     log("Réservation ajoutée avec succès.");
-    document.getElementById("modalAddReservation").close();
+    document.getElementById("modalAddReservation")?.close();
     await loadReservations();
 
-    // reset
     document.getElementById("addResCatwayNumber").value = "";
     document.getElementById("addResClient").value = "";
     document.getElementById("addResBoatName").value = "";
@@ -91,7 +102,13 @@ async function editReservation() {
   const endDate = document.getElementById("editReservationEndDate").value.trim();
 
   if (catwayNumber) payload.catwayNumber = Number(catwayNumber);
-  if (clientName) payload.clientName = clientName;
+
+  if (clientName) {
+    payload.clientName = clientName;
+    payload.client = clientName;
+    payload.nomClient = clientName;
+  }
+
   if (boatName) payload.boatName = boatName;
   if (startDate) payload.startDate = startDate;
   if (endDate) payload.endDate = endDate;
@@ -102,7 +119,7 @@ async function editReservation() {
 
   try {
     const res = await apiFetch(`/reservations/${encodeURIComponent(id)}`, {
-      method: "PUT", // ✅ PAS PATCH
+      method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
@@ -111,7 +128,7 @@ async function editReservation() {
     if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
 
     log(`Réservation ${id} modifiée.`);
-    document.getElementById("modalEditReservation").close();
+    document.getElementById("modalEditReservation")?.close();
     await loadReservations();
   } catch (e) {
     log(`Erreur modification : ${e.message}`);
@@ -121,12 +138,6 @@ async function editReservation() {
 // INIT
 function initReservations() {
   loadReservations();
-
-  document
-    .getElementById("btnSubmitAddReservation")
-    ?.addEventListener("click", addReservation);
-
-  document
-    .getElementById("btnSubmitEditReservation")
-    ?.addEventListener("click", editReservation);
+  document.getElementById("btnSubmitAddReservation")?.addEventListener("click", addReservation);
+  document.getElementById("btnSubmitEditReservation")?.addEventListener("click", editReservation);
 }
