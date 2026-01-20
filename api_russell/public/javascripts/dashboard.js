@@ -1,33 +1,44 @@
-const APP_NAME="api_russell"
-const token = localStorage.getItem(`token`);
-sessionStorage.setItem(`token`, token);
+const APP_NAME = "api_russell";
 
-//Verrouillage acces dashboard si pas connecté
+const token = localStorage.getItem("token");
+sessionStorage.setItem("token", token);
+
+// Verrouillage acces dashboard si pas connecté
 if (!token) {
   window.location.href = "/";
 }
 
-//helper fetch avec token
-async function apiFetch(url,option ={}) {
-  const token = localStorage.getItem(`token`);
-  const headers = {...(option.headers || {}),
-    'Authorization': `Bearer ${token}`,
+// helper fetch avec token
+async function apiFetch(url, option = {}) {
+  const token = localStorage.getItem("token");
+
+  const headers = {
+    ...(option.headers || {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 
-  return fetch(url, {...option,headers});
+  return fetch(url, {
+    ...option,
+    headers,
+    credentials: "include",
+  });
 }
 
 
 // LOAD USERS
 async function loadUsers() {
   const tbody = document.getElementById("dbList");
+  if (!tbody) return;
+
   tbody.innerHTML = "<tr><td colspan='5'>Chargement...</td></tr>";
 
   try {
-    const res = await apiFetch("/users"); 
+    const res = await apiFetch("/users");
     const users = await res.json();
 
-    tbody.innerHTML = users.map(u => `
+    tbody.innerHTML = users
+      .map(
+        (u) => `
       <tr>
         <td>${u._id}</td>
         <td>${u.name}</td>
@@ -35,26 +46,27 @@ async function loadUsers() {
         <td>${u.email}</td>
         <td>${new Date(u.createdAt).toLocaleString("fr-FR")}</td>
       </tr>
-    `).join("");
-
+    `
+      )
+      .join("");
   } catch (err) {
     tbody.innerHTML = `<tr><td colspan='5'>Erreur: ${err.message}</td></tr>`;
   }
 }
 
-
+// ✅ log SAFE (ne crash plus si #output est absent)
 function log(msg) {
   const out = document.getElementById("output");
-  out.textContent = msg;
+  if (out) out.textContent = msg;
+  console.log(msg);
 }
 
-let currentEditTarget = null;  
+let currentEditTarget = null;
 let currentDeleteTarget = null;
 
-
-      // CONFIRMER DELETE (modalDelete)
+// CONFIRMER DELETE (modalDelete)
 document.getElementById("btnSubmitDelete")?.addEventListener("click", async () => {
-  const id = document.getElementById("deleteId").value.trim();
+  const id = document.getElementById("deleteId")?.value.trim();
   if (!id) return log("ID requis.");
 
   try {
@@ -64,18 +76,19 @@ document.getElementById("btnSubmitDelete")?.addEventListener("click", async () =
       if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
 
       log(`Catway ${id} supprimé.`);
-      document.getElementById("modalDelete").close();
+      document.getElementById("modalDelete")?.close();
       await loadCatways();
       return;
     }
 
     if (currentDeleteTarget === "reservation") {
+      // (On ne touche pas aux réservations ici, juste on garde ta logique)
       const res = await apiFetch(`/reservations/${encodeURIComponent(id)}`, { method: "DELETE" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
 
       log(`Réservation ${id} supprimée.`);
-      document.getElementById("modalDelete").close();
+      document.getElementById("modalDelete")?.close();
       await loadReservations();
       return;
     }
@@ -88,27 +101,27 @@ document.getElementById("btnSubmitDelete")?.addEventListener("click", async () =
 
 const btnLogout = document.getElementById("btnLogout");
 
-btnLogout.addEventListener("click", async () => {
-  try{
-    await fetch('/users/logout', {method: 'POST'});
+btnLogout?.addEventListener("click", async () => {
+  try {
+    await fetch("/users/logout", { method: "POST" });
   } catch (error) {
-    console.log('Erreur lors de la déconnexion:', error);
+    console.log("Erreur lors de la déconnexion:", error);
   }
 
-  localStorage.removeItem('token');
-  sessionStorage.removeItem('token');
+  localStorage.removeItem("token");
+  sessionStorage.removeItem("token");
 
-  window.location.href = '/';
+  window.location.href = "/";
 });
-
-
 
 // helpers
 function safeJsonParse(str) {
-  try { return JSON.parse(str); } catch { return null; }
+  try {
+    return JSON.parse(str);
+  } catch {
+    return null;
+  }
 }
-
-
 
 document.addEventListener("DOMContentLoaded", () => {
   loadUsers();

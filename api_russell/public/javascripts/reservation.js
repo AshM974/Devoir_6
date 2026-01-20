@@ -1,11 +1,15 @@
+
 async function loadReservations() {
   const tbody = document.getElementById("reservationsList");
+  if (!tbody) return;
+
   tbody.innerHTML = "<tr><td colspan='4'>Chargement...</td></tr>";
 
   try {
-    const res = await fetch("/reservations");
+    const res = await apiFetch("/reservations");
+    const reservations = await res.json().catch(() => []);
+
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const reservations = await res.json();
 
     if (!reservations.length) {
       tbody.innerHTML = "<tr><td colspan='4'>Aucune réservation</td></tr>";
@@ -15,22 +19,23 @@ async function loadReservations() {
     tbody.innerHTML = reservations
       .map(
         (r) => `
-      <tr>
-        <td>${r.catwayNumber || ""}</td>
-        <td>${r.clientName || ""}</td>
-        <td>${r.startDate ? new Date(r.startDate).toLocaleString("fr-FR") : ""}</td>
-        <td>${r.endDate ? new Date(r.endDate).toLocaleString("fr-FR") : ""}</td>
-      </tr>
-    `
+        <tr>
+          <td>${r.catwayNumber || ""}</td>
+          <td>${r.clientName || ""}</td>
+          <td>${r.startDate ? new Date(r.startDate).toLocaleString("fr-FR") : ""}</td>
+          <td>${r.endDate ? new Date(r.endDate).toLocaleString("fr-FR") : ""}</td>
+        </tr>
+      `
       )
       .join("");
   } catch (e) {
     tbody.innerHTML = `<tr><td colspan='4'>Erreur: ${e.message}</td></tr>`;
+    log(`Erreur loadReservations : ${e.message}`);
   }
 }
 
-/* Ajouter une réservation */
-document.getElementById("btnSubmitAddReservation")?.addEventListener("click", async () => {
+// AJOUT RESERVATION
+async function addReservation() {
   const catwayNumber = document.getElementById("addResCatwayNumber").value;
   const boatName = document.getElementById("addResBoatName").value;
   const clientName = document.getElementById("addResClient").value;
@@ -42,45 +47,39 @@ document.getElementById("btnSubmitAddReservation")?.addEventListener("click", as
     return;
   }
 
-  const payload = {
-    catwayNumber: Number(catwayNumber),
-    clientName,
-    boatName,
-    startDate,
-    endDate
-  };
-
   try {
-    const res = await fetch("/reservations", {
+    const res = await apiFetch("/reservations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({
+        catwayNumber: Number(catwayNumber),
+        clientName,
+        boatName,
+        startDate,
+        endDate
+      })
     });
 
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
 
     log("Réservation ajoutée avec succès.");
-
-    // fermer popup
     document.getElementById("modalAddReservation").close();
-
-    // rafraîchir liste
     await loadReservations();
 
-    // vider champs
+    // reset
     document.getElementById("addResCatwayNumber").value = "";
     document.getElementById("addResClient").value = "";
     document.getElementById("addResBoatName").value = "";
     document.getElementById("addResStartDate").value = "";
     document.getElementById("addResEndDate").value = "";
   } catch (e) {
-    log(`Erreur lors de l'ajout de la réservation : ${e.message}`);
+    log(`Erreur ajout réservation : ${e.message}`);
   }
-}); // ✅ fermeture manquante corrigée
+}
 
-// Modifier RESERVATION (modalEditReservation)
-document.getElementById("btnSubmitEditReservation")?.addEventListener("click", async () => {
+// MODIFIER RESERVATION
+async function editReservation() {
   const id = document.getElementById("editReservationId").value.trim();
   if (!id) return log("ID requis.");
 
@@ -102,8 +101,8 @@ document.getElementById("btnSubmitEditReservation")?.addEventListener("click", a
   }
 
   try {
-    const res = await fetch(`/reservations/${encodeURIComponent(id)}`, {
-      method: "PATCH",
+    const res = await apiFetch(`/reservations/${encodeURIComponent(id)}`, {
+      method: "PUT", // ✅ PAS PATCH
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
@@ -117,20 +116,17 @@ document.getElementById("btnSubmitEditReservation")?.addEventListener("click", a
   } catch (e) {
     log(`Erreur modification : ${e.message}`);
   }
-});
-
-function initReservations() {
-  loadReservations();
 }
 
-// Quand j'ouvre "Modifier une réservation"
-document.getElementById("btnOpenEditReservation")?.addEventListener("click", () => {
-  currentEditTarget = "reservation";
-  log("Mode édition : réservation.");
-});
+// INIT
+function initReservations() {
+  loadReservations();
 
-// Quand j'ouvre "Supprimer une réservation"
-document.getElementById("btnOpenDeleteReservation")?.addEventListener("click", () => {
-  currentDeleteTarget = "reservation";
-  log("Mode suppression : réservation.");
-});
+  document
+    .getElementById("btnSubmitAddReservation")
+    ?.addEventListener("click", addReservation);
+
+  document
+    .getElementById("btnSubmitEditReservation")
+    ?.addEventListener("click", editReservation);
+}
