@@ -1,23 +1,29 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
-const bcrypt = require('bcrypt');
-
-const Catways = new Schema({
+const CatwaysSchema = new Schema(
+  {
     catwayNumber: {
-        type: Number,
-        require : true,
+      type: Number,
+      required: true,
+      unique: true, 
+      min: 1,
     },
     catwayType: {
-        type: String,
-        require: true,
-        enum: ['short', 'long'],
+      type: String,
+      required: true,
+      enum: ["short", "long"],
+      trim: true,
     },
     catwayState: {
-        type: String,
-        require: true,
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 2,
+      maxlength: 200,
     },
-});
+  },
+  { timestamps: true }
+);
 
-
-module.exports = mongoose.model('Catways', Catways);
+module.exports = mongoose.model("Catways", CatwaysSchema);

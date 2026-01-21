@@ -1,30 +1,47 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
-const bcrypt = require('bcrypt');
-
-const Reservations = new Schema({
+const ReservationsSchema = new Schema(
+  {
     catwayNumber: {
-        type: Number,
-        require : true,
-        unique:[true, 'Le numéro de la réservations doit être unique']
+      type: Number,
+      required: true,
+      min: 1,
+      
     },
     clientName: {
-        type: String,
-        require: true,
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 2,
+      maxlength: 100,
     },
     boatName: {
-        type: String,
-        require: true,
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 1,
+      maxlength: 100,
     },
     startDate: {
-        type: Date,
-        require: true,
+      type: Date,
+      required: true,
     },
     endDate: {
-        type: Date,
-        require: true,
+      type: Date,
+      required: true,
+      validate: {
+        validator: function (value) {
+          return this.startDate && value && value > this.startDate;
+        },
+        message: "endDate must be after startDate",
+      },
     },
-});
+  },
+  { timestamps: true }
+);
 
-module.exports = mongoose.model('Reservations', Reservations);
+// pratique pour les listes par catway + tri dates
+ReservationsSchema.index({ catwayNumber: 1, startDate: -1 });
+
+module.exports = mongoose.model("Reservations", ReservationsSchema);
