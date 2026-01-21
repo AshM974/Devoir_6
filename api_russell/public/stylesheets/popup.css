@@ -19,3 +19,20 @@
 | **Boutons – hover**               | `#2796AA`                                    |
 | **Texte boutons**                 | `#022B3A`                                    |
 */
+
+
+dialog{
+    background-color: #1F7A8C;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+dialog button{
+    background-color: #022B3A;
+    color: #E8F1F2;
+    border: 2px solid black;
+    font-weight: 600;
+    padding: 6px;
+    border-radius: 6px;
+}
+
