@@ -23,7 +23,7 @@ permettant de gérer les données via un navigateur.
 
 ## Installation
 
-- $ git clone /*mon lien github*/
+- $ git clone https://github.com/AshM974/Devoir_6
 - $ cd api_russell
 - $ npm install
 - $ cd api_russell\env
