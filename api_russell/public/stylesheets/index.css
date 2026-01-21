@@ -1,0 +1,134 @@
+/* Palette 
+| Élément                           | Couleur / Dégradé                            |
+| --------------------------------- | -------------------------------------------- |
+| **Arrière du cadre (fond page)**  | `radial-gradient(#5C83BA, #C4D2EC, #F2F1ED)` |
+| **Barre de navigation (fond)**    | `#CFE6EA` (Teal pastel clair)                |
+| **Navigation – bordure basse**    | `#1F7A8C` (Teal)                             |
+| **Navigation – liens**            | `#022B3A` (Jet Black)                        |
+| **Navigation – texte secondaire** | `#355F6B`                                    |
+| **Bouton navigation (logout)**    | `#1F7A8C` (Teal)                             |
+| **Bouton nav – hover**            | `#2796AA`                                    |
+| **Texte bouton nav**              | `#E8F1F2` (Blanc cassé)                      |
+| **Cadre principal**               | `#022B3A` (Jet Black)                        |
+| **Bordure du cadre**              | `#1F7A8C` (Teal)                             |
+| **Titre principal (h1)**          | `#E0C36A` (Or doux)                          |
+| **Sous-titres (h2, h3)**          | `#F0E6B2` (Sable clair)                      |
+| **Texte principal**               | `#E8F1F2` (Blanc cassé)                      |
+| **Texte secondaire**              | `#BFD9DE` (Bleu gris clair)                  |
+| **Boutons**                       | `#1F7A8C` (Teal)                             |
+| **Boutons – hover**               | `#2796AA`                                    |
+| **Texte boutons**                 | `#022B3A`                                    |
+*/
+
+
+
+*{
+  margin: auto;
+  padding: 0;
+
+}
+
+body{
+  width: 100%;
+  background: radial-gradient(#022B3A,#E8F1F2,#1F7A8C);
+  font-family: 'Inter', sans-serif;
+}
+
+.cadre{
+    border: 15px solid #1F7A8C;
+    background-color: #022B3A;
+    margin: 8% 11%;
+    padding: 3%;
+    width: 70%;
+    border-radius: 10px;
+}
+
+
+main{
+  margin: 10px 0;
+}
+
+h1{
+  color: #E0C36A;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+}
+h2{
+  color: #F0E6B2;
+  text-align: center;
+  margin-bottom: 5px;
+  font-family: 'Playfair Display', serif;
+}
+
+h3{
+  color:#F0E6B2;
+  margin-bottom: 5px;
+  font-family: 'Playfair Display', serif;
+
+}
+
+p{
+  color: #BFD9DE;
+}
+
+#loginForm{
+  width: 30%;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  
+}
+
+#loginForm button{
+  background-color: #1F7A8C; 
+  color: #022B3A;
+  padding: 5px;
+  border-radius: 2px;
+
+}
+
+#loginForm button:hover{
+  background-color: #2796AA;
+
+}
+.libelé {
+  display: flex;
+  align-items:center;
+  margin: 15px;
+}
+
+.libelé p{
+  width: 35%;
+  margin: 0;
+  font-weight: bold;
+  font-size: 16px;
+  
+}
+
+.libelé input {
+  width: 45%;
+}
+
+
+.info_app{
+  width: 40%;
+}
+
+footer{
+  text-align: center;
+}
+
+
+footer a{
+  color: #BFD9DE;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+footer a:hover{
+  font-weight: bold;
+  color: #2796AA ;
+
+}
+
+

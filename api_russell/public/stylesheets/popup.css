@@ -1,0 +1,38 @@
+/* Palette 
+| Élément                           | Couleur / Dégradé                            |
+| --------------------------------- | -------------------------------------------- |
+| **Arrière du cadre (fond page)**  | `radial-gradient(#5C83BA, #C4D2EC, #F2F1ED)` |
+| **Barre de navigation (fond)**    | `#CFE6EA` (Teal pastel clair)                |
+| **Navigation – bordure basse**    | `#1F7A8C` (Teal)                             |
+| **Navigation – liens**            | `#022B3A` (Jet Black)                        |
+| **Navigation – texte secondaire** | `#355F6B`                                    |
+| **Bouton navigation (logout)**    | `#1F7A8C` (Teal)                             |
+| **Bouton nav – hover**            | `#2796AA`                                    |
+| **Texte bouton nav**              | `#E8F1F2` (Blanc cassé)                      |
+| **Cadre principal**               | `#022B3A` (Jet Black)                        |
+| **Bordure du cadre**              | `#1F7A8C` (Teal)                             |
+| **Titre principal (h1)**          | `#E0C36A` (Or doux)                          |
+| **Sous-titres (h2, h3)**          | `#F0E6B2` (Sable clair)                      |
+| **Texte principal**               | `#E8F1F2` (Blanc cassé)                      |
+| **Texte secondaire**              | `#BFD9DE` (Bleu gris clair)                  |
+| **Boutons**                       | `#1F7A8C` (Teal)                             |
+| **Boutons – hover**               | `#2796AA`                                    |
+| **Texte boutons**                 | `#022B3A`                                    |
+*/
+
+
+dialog{
+    background-color: #1F7A8C;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+dialog button{
+    background-color: #022B3A;
+    color: #E8F1F2;
+    border: 2px solid black;
+    font-weight: 600;
+    padding: 6px;
+    border-radius: 6px;
+}
+

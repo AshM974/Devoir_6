@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheets/dashboard.css">
+    <link rel="stylesheet" href="/stylesheets/popup.css">
+    <title>Tableau de Bord Russell</title>
+</head>
+<body>
+  
+    <header>
+        <nav>
+            <ul>
+              <li><a href="documentation.html" target="_blank">Documentation API</a></li>
+              <li><p>Bienvenue</p></li>
+              <li><button id="btnLogout" type="button">Se déconnecter</button>
+</li>
+            </ul>
+        </nav>
+
+    </header>
+    <div class="cadre">
+    <main>
+    <h1>Dashboard</h1>
+    <section class="action">
+      
+      <button id="btnOpenAddCatway" type="button">Ajouter un catway</button>
+      <button id="btnOpenEditCatway" type="button">Modifier un catway</button>
+      <button id="btnOpenDeleteCatway" type="button">Supprimer un catway</button>
+
+  
+
+      <button id="btnOpenAddReservation" type="button">Ajouter une réservation</button>
+      <button id="btnOpenEditReservation" type="button">Modifier une réservation</button>
+      <button id="btnOpenDeleteReservation" type="button">Supprimer une réservation</button>
+    </section>
+
+
+ 
+
+    <!-- LISTE BASE DE DONNÉES -->
+     
+<section class="baseDonnée">
+  <section class="tableBaseDonnée">
+
+    <div class="donnée_catways">
+      <h2>Catways</h2>
+      <table border="1" cellpadding="8">
+        <thead>
+          <tr>
+            <th>Numéro</th>
+            <th>Type</th>
+            <th>Etat</th>
+          </tr>
+        </thead>
+        <tbody id="catwaysList"></tbody>
+      </table>
+    </div>
+
+    <div class="donnée_res">
+      <h2>Réservations</h2>
+      <table border="1" cellpadding="8">
+        <thead>
+          <tr>
+            <th>Numéro</th>
+            <th>Client</th>
+            <th>Bateau</th>
+            <th>Date de Début</th>
+            <th>Date de Fin</th>
+          </tr>
+        </thead>
+        <tbody id="reservationsList"></tbody>
+      </table>
+    </div>
+
+  </section>
+</section>
+
+
+<!--POPUPS -->
+
+
+<!-- POPUP : AJOUT CATWAY -->
+  <dialog id="modalAddCatway">
+    <h3>Ajouter un catway</h3>
+
+    <form method="dialog">
+      <label>Numéro</label><br>
+      <input id="addCatwayNumber" type="number"><br><br>
+
+      <label>Type</label><br>
+      <input id="addCatwayType" type="text" placeholder="short / long"><br><br>
+
+      <label>État</label><br>
+      <input id="addCatwayState" type="text"><br><br>
+
+      <button id="btnSubmitAddCatway" type="button">Valider</button>
+      <button type="submit">Annuler</button>
+    </form>
+  </dialog>
+
+  <!-- POPUP : AJOUT RESERVATION -->
+ <dialog id="modalAddReservation">
+  <h3>Ajouter une réservation</h3>
+
+  <label>Numéro catway</label><br />
+  <input id="addResCatwayNumber" type="number"><br><br>
+
+  <label>Client</label><br />
+  <input id="addResClient" type="text"><br><br>
+
+  <label>Bateau</label><br />
+  <input id="addResBoatName" type="text"><br><br>
+
+  <label>Date début</label><br />
+  <input id="addResStartDate" type="date"><br><br>
+
+  <label>Date fin</label><br />
+  <input id="addResEndDate" type="date"><br><br>
+
+  <button id="btnSubmitAddReservation" type="button">Valider</button>
+  <button type="button" onclick="document.getElementById('modalAddReservation').close()">Fermer</button>
+</dialog>
+
+
+  <!-- POPUP : MODIF CATWAY -->
+
+  <dialog id="modalEditCatway">
+    <h3>Modifier un catway</h3>
+
+    <label>Numéro du catway</label><br />
+    <input id="editCatwayNumber" type="number"><br /><br />
+
+    <label>Nouvel état</label><br />
+    <input id="editCatwayState" type="text"><br /><br />
+
+    <button id="btnSubmitEditCatway" type="button">Valider</button>
+    <button type="button" onclick="document.getElementById('modalEditCatway').close()">Fermer</button>
+  </dialog>
+
+
+  <!-- POPUP : MODIFIER RESERVATION -->
+  <dialog id="modalEditReservation">
+    <h3>Modifier une réservation</h3>
+
+    <label>N° de réservation </label><br />
+    <input id="editReservationId" type="text"><br /><br />
+
+    <label>Numéro du catway (optionnel)</label><br />
+    <input id="editResCatwayNumber" type="number"><br /><br />
+
+    <label>Nom client (optionnel)</label><br />
+    <input id="editResClientName" type="text"><br /><br />
+
+    <label>Nom bateau (optionnel)</label><br />
+    <input id="editResBoatName" type="text"><br /><br />
+
+    <label>Date début (optionnel)</label><br />
+    <input id="editResStartDate" type="date"><br /><br />
+
+    <label>Date fin (optionnel)</label><br />
+    <input id="editResEndDate" type="date"><br /><br />
+
+    <button id="btnSubmitEditReservation" type="button">Valider</button>
+    <button type="button" onclick="document.getElementById('modalEditReservation').close()">Fermer</button>
+  </dialog>
+
+
+
+
+  <!-- POPUP : DELETE -->
+  <dialog id="modalDelete">
+    <h3>Supprimer</h3>
+
+    <form method="dialog">
+      <label>N° de réservation</label><br>
+      <input id="deleteId" type="text"><br><br>
+      <input id="deleteCatwayNumber" placeholder="CatwayNumber (pour réservation)" />
+      <button id="btnSubmitDelete" type="button">Confirmer</button>
+      <button type="submit">Annuler</button>
+    </form>
+  </dialog>
+
+
+
+    <!-- CONSOLE / RÉSULTATS 
+    <section aria-label="Résultats API">
+      <h2>Résultats / Logs</h2>
+      <pre id="output">Les réponses API apparaîtront ici…</pre>
+    </section>-->
+
+    </main>
+    <footer>
+
+    </footer>
+    </div>
+
+</body>
+<script src="./javascripts/catways.js"></script>
+<script src="./javascripts/reservation.js"></script>
+<script src="./javascripts/popup.js"></script>  
+<script src="./javascripts/dashboard.js"></script>
+
+</html>
