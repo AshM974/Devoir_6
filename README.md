@@ -23,10 +23,10 @@ permettant de gérer les données via un navigateur.
 
 ## Installation
 
-$ git clone /*mon lien github*/
-$ cd api_russell
-$ npm install
-$ cd api_russell\env
-$ npm start
+- $ git clone /*mon lien github*/
+- $ cd api_russell
+- $ npm install
+- $ cd api_russell\env
+- $ npm start
 
 
