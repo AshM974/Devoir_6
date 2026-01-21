@@ -1,47 +1,62 @@
-async function loadReservations() {
+async function loadReservationsAuto() {
   const tbody = document.getElementById("reservationsList");
   if (!tbody) return;
 
-  // Ton tableau a 5 colonnes (Numéro, Client, Bateau, Début, Fin)
   tbody.innerHTML = "<tr><td colspan='5'>Chargement...</td></tr>";
 
   try {
-    const res = await apiFetch("/reservations");
-    const reservations = await res.json().catch(() => []);
+  // 1) on récupère les catways
+  const resCatways = await apiFetch("/catways");
+  const catways = await resCatways.json().catch(() => []);
+  if (!resCatways.ok) throw new Error(`HTTP ${resCatways.status}`);
 
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!catways.length) {
+    tbody.innerHTML = "<tr><td colspan='5'>Aucun catway.</td></tr>";
+    return;
+  }
 
-    if (!reservations.length) {
-      tbody.innerHTML = "<tr><td colspan='5'>Aucune réservation</td></tr>";
-      return;
-    }
+ // 2) on récupère les réservations de TOUS les catways
+const sorted = catways
+  .slice()
+  .sort((a, b) => (a.catwayNumber ?? 0) - (b.catwayNumber ?? 0));
 
-    tbody.innerHTML = reservations
-      .map((r) => {
-        const client =
-          r.clientName ??
-          r.client ??
-          r.nomClient ??
-          r.customerName ??
-          r.customer ??
-          "";
+let reservations = [];
 
-        return `
-          <tr>
-            <td>${r.catwayNumber ?? ""}</td>
-            <td>${client}</td>
-            <td>${r.boatName ?? ""}</td>
-            <td>${r.startDate ? new Date(r.startDate).toLocaleString("fr-FR") : ""}</td>
-            <td>${r.endDate ? new Date(r.endDate).toLocaleString("fr-FR") : ""}</td>
-          </tr>
-        `;
-      })
-      .join("");
-  } catch (e) {
-    tbody.innerHTML = `<tr><td colspan='5'>Erreur: ${e.message}</td></tr>`;
-    log(`Erreur loadReservations : ${e.message}`);
+for (const c of sorted) {
+  const num = c.catwayNumber;
+  const res = await apiFetch(`/catways/${encodeURIComponent(num)}/reservations`);
+  const list = await res.json().catch(() => []);
+  if (res.ok && Array.isArray(list) && list.length) {
+    reservations = reservations.concat(list);
   }
 }
+
+// tri global par date de début (récent -> ancien)
+reservations.sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
+
+
+  // 3) affichage
+  tbody.innerHTML = reservations
+    .map((r) => {
+      const client = r.clientName ?? "";
+      return `
+        <tr>
+          <td>${r.catwayNumber ?? ""}</td>
+          <td>${client}</td>
+          <td>${r.boatName ?? ""}</td>
+          <td>${r.startDate ? new Date(r.startDate).toLocaleString("fr-FR") : ""}</td>
+          <td>${r.endDate ? new Date(r.endDate).toLocaleString("fr-FR") : ""}</td>
+        </tr>
+      `;
+    })
+    .join("");
+} catch (e) {
+  tbody.innerHTML = `<tr><td colspan='5'>Erreur: ${e.message}</td></tr>`;
+  log(`Erreur loadReservations : ${e.message}`);
+}
+
+}
+
 
 // AJOUT RESERVATION
 async function addReservation() {
@@ -57,15 +72,11 @@ async function addReservation() {
   }
 
   try {
-    const res = await apiFetch("/reservations", {
+    const res = await apiFetch(`/catways/${Number(catwayNumber)}/reservations`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        catwayNumber: Number(catwayNumber),
-        // on envoie plusieurs clés pour compat backend
         clientName,
-        client: clientName,
-        nomClient: clientName,
         boatName,
         startDate,
         endDate
@@ -77,7 +88,7 @@ async function addReservation() {
 
     log("Réservation ajoutée avec succès.");
     document.getElementById("modalAddReservation")?.close();
-    await loadReservations();
+    await loadReservationsAuto();
 
     document.getElementById("addResCatwayNumber").value = "";
     document.getElementById("addResClient").value = "";
@@ -103,12 +114,7 @@ async function editReservation() {
 
   if (catwayNumber) payload.catwayNumber = Number(catwayNumber);
 
-  if (clientName) {
-    payload.clientName = clientName;
-    payload.client = clientName;
-    payload.nomClient = clientName;
-  }
-
+  if (clientName) payload.clientName = clientName;
   if (boatName) payload.boatName = boatName;
   if (startDate) payload.startDate = startDate;
   if (endDate) payload.endDate = endDate;
@@ -118,18 +124,25 @@ async function editReservation() {
   }
 
   try {
-    const res = await apiFetch(`/reservations/${encodeURIComponent(id)}`, {
+    const catwayNumberNum = Number(catwayNumber);
+      if (!catwayNumberNum) return log("CatwayNumber requis pour modifier (champ edit).");
+
+    const res = await apiFetch(`/catways/${catwayNumberNum}/reservations`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
+      body: JSON.stringify({
+        idReservation: id,
+        ...payload,
+      })
+  });
+
 
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
 
     log(`Réservation ${id} modifiée.`);
     document.getElementById("modalEditReservation")?.close();
-    await loadReservations();
+    await loadReservationsAuto();
   } catch (e) {
     log(`Erreur modification : ${e.message}`);
   }
@@ -137,7 +150,8 @@ async function editReservation() {
 
 // INIT
 function initReservations() {
-  loadReservations();
+  loadReservationsAuto();
   document.getElementById("btnSubmitAddReservation")?.addEventListener("click", addReservation);
   document.getElementById("btnSubmitEditReservation")?.addEventListener("click", editReservation);
 }
+

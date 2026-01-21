@@ -76,7 +76,7 @@ app.post('/users/logout', (req,res) => {
 
 app.use('/users', checkJWT, usersRouter);
 app.use('/catways', checkJWT, catwaysRouter);
-app.use('/reservations', require('./routes/reservations'));
+app.use("/catway", checkJWT, catwaysRouter);
 app.use('/', indexRouter);
 
 

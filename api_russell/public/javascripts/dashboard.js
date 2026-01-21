@@ -81,17 +81,30 @@ document.getElementById("btnSubmitDelete")?.addEventListener("click", async () =
       return;
     }
 
-    if (currentDeleteTarget === "reservation") {
-      // (On ne touche pas aux réservations ici, juste on garde ta logique)
-      const res = await apiFetch(`/reservations/${encodeURIComponent(id)}`, { method: "DELETE" });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
+  if (currentDeleteTarget === "reservation") {
+  const catwayNumber = document.getElementById("addResCatwayNumber")?.value.trim();
+  const catwayNum = Number(catwayNumber);
 
-      log(`Réservation ${id} supprimée.`);
-      document.getElementById("modalDelete")?.close();
-      await loadReservations();
-      return;
-    }
+    if (!catwayNumber || Number.isNaN(catwayNum)) {
+    return log("CatwayNumber requis pour supprimer une réservation.");
+  }
+
+  const res = await apiFetch(
+    `/catways/${encodeURIComponent(catwayNum)}/reservations/${encodeURIComponent(id)}`,
+    { method: "DELETE" }
+  );
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
+
+  log(`Réservation ${id} supprimée.`);
+  document.getElementById("modalDelete")?.close();
+
+  // recharge la liste des réservations du catway courant
+  await loadReservationsAuto();
+  return;
+}
+
 
     log("Aucune cible sélectionnée (catway ou réservation).");
   } catch (e) {
@@ -127,4 +140,5 @@ document.addEventListener("DOMContentLoaded", () => {
   loadUsers();
   initCatways();
   initReservations();
+  loadReservationsAuto();
 });
