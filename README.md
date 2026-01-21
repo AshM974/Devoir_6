@@ -26,7 +26,13 @@ permettant de gérer les données via un navigateur.
 - $ git clone https://github.com/AshM974/Devoir_6
 - $ cd api_russell
 - $ npm install
-- $ cd api_russell\env
+- $ npm install bson
+- $ npm install mongodb
+- $ npm install mongodb-connection-string-url 
+- $ npm install mongoose
+- $ npm install mquery
+- $ cd api_russell\env 
+(Pensez à chnager le MONGO_URI dans api_russell/env/.env en mettant votre propre  IP)
 - $ npm start
 
 
