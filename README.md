@@ -31,7 +31,8 @@ permettant de gérer les données via un navigateur.
 - $ npm install mongodb-connection-string-url 
 - $ npm install mongoose
 - $ npm install mquery
-- $ cd api_russell\env
+- $ cd api_russell\env 
+(Pensez à chnager le MONGO_URI dans api_russell/env/.env en mettant votre propre  IP)
 - $ npm start
 
 
