@@ -8,7 +8,7 @@ if (!token) {
   window.location.href = "/";
 }
 
-// helper fetch avec token
+// Creation d'une fonction fetch avec token = apiFetch
 async function apiFetch(url, option = {}) {
   const token = localStorage.getItem("token");
 
@@ -25,36 +25,6 @@ async function apiFetch(url, option = {}) {
 }
 
 
-// LOAD USERS
-async function loadUsers() {
-  const tbody = document.getElementById("dbList");
-  if (!tbody) return;
-
-  tbody.innerHTML = "<tr><td colspan='5'>Chargement...</td></tr>";
-
-  try {
-    const res = await apiFetch("/users");
-    const users = await res.json();
-
-    tbody.innerHTML = users
-      .map(
-        (u) => `
-      <tr>
-        <td>${u._id}</td>
-        <td>${u.name}</td>
-        <td>${u.firstname || ""}</td>
-        <td>${u.email}</td>
-        <td>${new Date(u.createdAt).toLocaleString("fr-FR")}</td>
-      </tr>
-    `
-      )
-      .join("");
-  } catch (err) {
-    tbody.innerHTML = `<tr><td colspan='5'>Erreur: ${err.message}</td></tr>`;
-  }
-}
-
-// ✅ log SAFE (ne crash plus si #output est absent)
 function log(msg) {
   const out = document.getElementById("output");
   if (out) out.textContent = msg;
@@ -63,6 +33,7 @@ function log(msg) {
 
 let currentEditTarget = null;
 let currentDeleteTarget = null;
+
 
 // CONFIRMER DELETE (modalDelete)
 document.getElementById("btnSubmitDelete")?.addEventListener("click", async () => {

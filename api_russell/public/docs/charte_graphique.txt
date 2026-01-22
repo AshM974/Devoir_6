@@ -1,0 +1,59 @@
+CHARTE GRAPHIQUE — PROJET
+
+STYLE GÉNÉRAL
+- Interface sombre (navy / teal)
+- Accent or doux pour les titres
+- Design moderne, contrasté, professionnel
+- Arrondis présents sur les composants UI
+
+PALETTE DE COULEURS
+- Fond principal (contenu) : #022B3A
+- Fond clair (header/navigation) : #CFE6EA
+- Couleur primaire (actions) : #1F7A8C
+- Couleur primaire hover : #2796AA
+- Texte principal : #E8F1F2
+- Texte secondaire : #BFD9DE
+- Texte navigation secondaire : #355F6B
+- Accent titres (or doux) : #E0C36A
+- Accent titres secondaires (sable) : #F0E6B2
+
+TYPOGRAPHIES
+- Titres (h1, h2, h3) : Playfair Display (serif)
+- Texte courant / UI : Inter (sans-serif)
+
+HIÉRARCHIE TYPOGRAPHIQUE
+- H1 : centré, couleur #E0C36A
+- H2 / H3 : couleur #F0E6B2 ou #dbc47e
+- Texte principal : #E8F1F2
+- Texte secondaire : #BFD9DE
+
+RÈGLES UI
+- Boutons standards :
+  - Fond : #1F7A8C
+  - Hover : #2796AA
+  - Texte : clair ou foncé selon contraste
+- Boutons critiques (logout/suppression) :
+  - Couleur distincte, usage limité
+- Bordures et séparateurs : #1F7A8C
+- Arrondis :
+  - Petits éléments : 6px
+  - Cartes / cadres : 10px
+  - Boutons larges / header : 25px
+
+STRUCTURE DES COMPOSANTS
+- Cadre principal :
+  - Fond sombre (#022B3A)
+  - Bordure épaisse teal
+  - Mise en page centrée
+- Header / navigation :
+  - Fond clair (#CFE6EA)
+  - Bordure basse teal
+- Tableaux :
+  - En-têtes clairs
+  - Cellules en bleu gris
+  - Espacement lisible
+
+OBJECTIF DE LA CHARTE
+Garantir une cohérence visuelle et une identité graphique claire
+sur l’ensemble du projet, faciliter la maintenance et l’évolution
+du design.

@@ -1,3 +1,5 @@
+
+// Charger la liste des catways
 async function loadCatways() {
   const tbody = document.getElementById("catwaysList");
   if (!tbody) return;
@@ -31,6 +33,7 @@ async function loadCatways() {
   }
 }
 
+
 // Ajouter un catway
 async function addCatway() {
   const catwayNumber = document.getElementById("addCatwayNumber")?.value;
@@ -54,13 +57,9 @@ async function addCatway() {
 
     log("Catway ajouté avec succès.");
 
-    // fermer popup
     document.getElementById("modalAddCatway")?.close();
-
-    // rafraîchir liste
     await loadCatways();
 
-    // vider champs
     document.getElementById("addCatwayNumber").value = "";
     document.getElementById("addCatwayType").value = "";
     document.getElementById("addCatwayState").value = "";
@@ -69,7 +68,7 @@ async function addCatway() {
   }
 }
 
-// Modifier un catway (selon brief : modifier seulement catwayState)
+// Modifier un catway 
 async function editCatway() {
   const number = document.getElementById("editCatwayNumber")?.value.trim();
   const state = document.getElementById("editCatwayState")?.value.trim();

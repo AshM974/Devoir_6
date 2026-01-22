@@ -27,7 +27,9 @@ permettant de gérer les données via un navigateur.
 - $ cd api_russell
 - $ npm install
 - $ cd api_russell\env 
-(Pensez à chnager le MONGO_URI dans api_russell/env/.env en mettant votre propre  IP)
+(Pensez à changer le MONGO_URI dans api_russell/env/.env en mettant votre propre  IP)
 - $ npm start
 
+## Charte Graphique 
 
+La charte graphique se trouve dans "public/docs"

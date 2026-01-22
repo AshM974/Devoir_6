@@ -1,7 +1,7 @@
 const Catway = require("../models/catways");
 
 
-// GET /catways
+// GET / Lister les catways
 exports.getAll = async (req, res) => {
   try {
     const catways = await Catway.find().sort({ catwayNumber: 1 });
@@ -11,7 +11,7 @@ exports.getAll = async (req, res) => {
   }
 };
 
-// GET /catways/:id  
+// GET /Lister les catways par id
 exports.getById = async (req, res) => {
   try {
     const catway = await Catway.findOne({
@@ -26,7 +26,7 @@ exports.getById = async (req, res) => {
 };
 
 
-// POST /catways/add
+// POST / Ajouter un catways
 exports.add = async (req, res) => {
   try {
     const { catwayNumber, catwayType, catwayState } = req.body;
@@ -48,7 +48,7 @@ exports.add = async (req, res) => {
   }
 };
 
-// PATCH /catways/:id
+// PATCH /Modifier  un catway en fonction de l'id
 exports.update = async (req, res) => {
   try {
     const catway = await Catway.findOneAndUpdate(
@@ -65,7 +65,7 @@ exports.update = async (req, res) => {
 };
 
 
-// DELETE /catways/:id
+// DELETE / Supprimer un catway 
 exports.delete = async (req, res) => {
   try {
     await Catway.findOneAndDelete({

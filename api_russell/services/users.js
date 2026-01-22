@@ -3,7 +3,7 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 
 
-// Callback pour lister l'ensemble des utilisateurs
+// Lister l'ensemble des utilisateurs
 exports.getAll = async (req, res, next) => {
     try{
         const users = await User.find({}, '-__v -password -createdAt -updatedAt');
@@ -13,7 +13,7 @@ exports.getAll = async (req, res, next) => {
     }
 };
 
-// Authenticate user
+// Authentifier un utilisateur
 exports.authenticate = async (req, res, next) => {
     const { email, password } = req.body;
     try {
@@ -59,7 +59,7 @@ exports.getById = async (req, res, next) => {
     }
 };
 
-// Create user
+// Creer un utilisateur
 exports.add = async (req, res, next) => {
     const temp = {
         name: req.body.name,
@@ -82,7 +82,7 @@ exports.add = async (req, res, next) => {
     }
 };
 
-// Update user
+// Modifier un utilisateur
 exports.update = async (req, res, next) => {
     const id = req.params.id;
     const temp = {
@@ -105,7 +105,7 @@ exports.update = async (req, res, next) => {
     }
 };
 
-// Delete user
+// Supprimer un utilisateur
 exports.delete = async (req, res, next) => {
     const id = req.params.id;
     try {

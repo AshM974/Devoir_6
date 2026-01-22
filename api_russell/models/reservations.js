@@ -41,7 +41,7 @@ const ReservationsSchema = new Schema(
   { timestamps: true }
 );
 
-// pratique pour les listes par catway + tri dates
+// Pour lister les catway + tri dates
 ReservationsSchema.index({ catwayNumber: 1, startDate: -1 });
 
 module.exports = mongoose.model("Reservations", ReservationsSchema);
