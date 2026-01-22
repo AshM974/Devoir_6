@@ -1,3 +1,5 @@
+
+// Charger la liste des réservations
 async function loadReservationsAuto() {
   const tbody = document.getElementById("reservationsList");
   if (!tbody) return;
@@ -5,37 +7,33 @@ async function loadReservationsAuto() {
   tbody.innerHTML = "<tr><td colspan='5'>Chargement...</td></tr>";
 
   try {
-  // 1) on récupère les catways
   const resCatways = await apiFetch("/catways");
   const catways = await resCatways.json().catch(() => []);
-  if (!resCatways.ok) throw new Error(`HTTP ${resCatways.status}`);
+    if (!resCatways.ok) throw new Error(`HTTP ${resCatways.status}`);
 
-  if (!catways.length) {
-    tbody.innerHTML = "<tr><td colspan='5'>Aucun catway.</td></tr>";
-    return;
+    if (!catways.length) {
+      tbody.innerHTML = "<tr><td colspan='5'>Aucun catway.</td></tr>";
+      return;
   }
 
- // 2) on récupère les réservations de TOUS les catways
-const sorted = catways
-  .slice()
-  .sort((a, b) => (a.catwayNumber ?? 0) - (b.catwayNumber ?? 0));
+  const sorted = catways
+    .slice()
+    .sort((a, b) => (a.catwayNumber ?? 0) - (b.catwayNumber ?? 0));
 
-let reservations = [];
+  let reservations = [];
 
-for (const c of sorted) {
+  for (const c of sorted) {
   const num = c.catwayNumber;
   const res = await apiFetch(`/catways/${encodeURIComponent(num)}/reservations`);
   const list = await res.json().catch(() => []);
-  if (res.ok && Array.isArray(list) && list.length) {
-    reservations = reservations.concat(list);
-  }
+    if (res.ok && Array.isArray(list) && list.length) {
+      reservations = reservations.concat(list);
+    }
 }
 
-// tri global par date de début (récent -> ancien)
-reservations.sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
+  // tri global par date de début (récent -> ancien)
+  reservations.sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
 
-
-  // 3) affichage
   tbody.innerHTML = reservations
     .map((r) => {
       const client = r.clientName ?? "";
@@ -53,12 +51,11 @@ reservations.sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
 } catch (e) {
   tbody.innerHTML = `<tr><td colspan='5'>Erreur: ${e.message}</td></tr>`;
   log(`Erreur loadReservations : ${e.message}`);
+  }
 }
 
-}
 
-
-// AJOUT RESERVATION
+// Ajouter une réservation
 async function addReservation() {
   const catwayNumber = document.getElementById("addResCatwayNumber").value;
   const clientName = document.getElementById("addResClient").value;
@@ -100,7 +97,7 @@ async function addReservation() {
   }
 }
 
-// MODIFIER RESERVATION
+// Modifier une reservation
 async function editReservation() {
   const id = document.getElementById("editReservationId").value.trim();
   if (!id) return log("ID requis.");
@@ -148,7 +145,7 @@ async function editReservation() {
   }
 }
 
-// INIT
+
 function initReservations() {
   loadReservationsAuto();
   document.getElementById("btnSubmitAddReservation")?.addEventListener("click", addReservation);

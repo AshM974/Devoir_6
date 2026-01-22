@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 const Reservation = require("../models/reservations");
 
 /**
- * GET /catways/:id/reservations
+ * GET / Lister les réservations pour un catway 
  */
 exports.getAllForCatway = async (req, res) => {
   try {
@@ -15,7 +15,7 @@ exports.getAllForCatway = async (req, res) => {
 };
 
 /**
- * GET /catways/:id/reservations/:idReservation
+ * GET / Lister une réservation par id pour un catway 
  */
 exports.getOneForCatway = async (req, res) => {
   try {
@@ -42,7 +42,7 @@ exports.getOneForCatway = async (req, res) => {
 };
 
 /**
- * POST /catways/:id/reservations
+ * POST / Ajouter une réservation pour un catway
  */
 exports.addForCatway = async (req, res) => {
   try {
@@ -68,8 +68,7 @@ exports.addForCatway = async (req, res) => {
 };
 
 
-//PUT /catways/:id/reservations
-
+//PUT / Modifier une réservation pour un catway
 exports.updateForCatway = async (req, res) => {
   try {
     const catwayNumber = Number(req.params.id);
@@ -102,7 +101,7 @@ exports.updateForCatway = async (req, res) => {
 };
 
 /**
- * DELETE /catways/:id/reservations/:idReservation
+ * DELETE / supprimer une réservation pour un catway
  */
 exports.deleteForCatway = async (req, res) => {
   try {

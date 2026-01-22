@@ -1,8 +1,8 @@
 const express = require('express');
-const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const cors = require('cors');
+const path = require('path');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const User = require('./models/user');
@@ -32,6 +32,7 @@ app.use(cookieParser());
 app.get("/dashboard", checkJWT, (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'dashboard.html'));
 });
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.post('/users/authenticate', async (req, res) => {
@@ -74,6 +75,7 @@ app.post('/users/logout', (req,res) => {
     return res.status(200).json({ok: true, message: 'déconnexion réussie'});
 });
 
+
 app.use('/users', checkJWT, usersRouter);
 app.use('/catways', checkJWT, catwaysRouter);
 app.use("/catway", checkJWT, catwaysRouter);
@@ -86,12 +88,10 @@ app.post('/users/login', (req, res) => {
   res.send('Login réussi');
 });
 
+
  app.use(function(req,res, next){
      res.status(404).json({name:'API', version: '1.0', status: 404, message: 'Not Found'});
  });
 
-
-
-
-
+ 
 module.exports = app;

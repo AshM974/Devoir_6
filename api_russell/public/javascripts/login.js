@@ -16,7 +16,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
-      credentials: "include", // au cas où le backend utilise aussi des cookies
+      credentials: "include",
     });
   } catch (err) {
     console.error(err);
@@ -31,7 +31,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     return;
   }
 
-  // ✅ Supporte plusieurs noms possibles (selon backend)
+  // ✅ Supporte plusieurs noms possibles 
   const token =
     data.token ||
     data.accessToken ||

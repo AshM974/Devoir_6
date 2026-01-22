@@ -1,10 +1,9 @@
-var express = require('express');
-var path = require('path');
-var router = express.Router();
+const express = require('express');
+const path = require('path');
+const router = express.Router();
 
 const usersRoute = require('../routes/users');
 
-/* GET home page. */
 router.get('/', async(req, res) => {
   res.status(200).json({
     name:'API', 
@@ -18,11 +17,9 @@ router.get('/documentation.html', (req, res) => {
   return res.sendFile(path.join(__dirname, '..', 'public', 'documentation.html'));
 });
 
-
 router.get('/dashboard.html', (req, res) => {
   return res.sendFile(path.join(__dirname, '..', 'public', 'dashboard.html'));
 });
-
 
 router.use('/users', usersRoute);
 
